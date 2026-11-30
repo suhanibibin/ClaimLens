@@ -75,6 +75,17 @@ Applied to `main`, `staging` and `dev`:
 - Required status checks must pass (once CI exists)
 - Required approvals: **0**. GitHub does not let authors approve their own PRs, and this is a single-maintainer project. The owner's approval is given explicitly before every merge (Section 6). Raise this to 1 when there is a second maintainer.
 
+### Automated checks (GitHub Actions)
+
+All runs are visible in the repository's **Actions** tab.
+
+| Workflow | Runs on | What it checks |
+|---|---|---|
+| **CI** (`ci.yml`) | Push and PR to `dev`/`staging`/`main`, manual | Backend: ruff, black, pytest, no GPL/AGPL deps. Frontend: lint, test, build, no GPL/AGPL deps. Each job skips with a notice until its folder exists. |
+| **Secret scan** (`secret-scan.yml`) | Push and PR to `dev`/`staging`/`main`, manual | Gitleaks scans the full history for API keys and tokens |
+| **DCO** (`dco.yml`) | PR into `dev` | Every commit has a `Signed-off-by:` line matching its author |
+| **PR title** (`pr-title.yml`) | PR to any protected branch | Title follows Conventional Commits |
+
 ## 6. Working agreement with AI assistants
 
 When an AI assistant (e.g. Claude Code) works on this repo:
