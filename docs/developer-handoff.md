@@ -1,6 +1,6 @@
 # ClaimLens — Developer Handoff (MVP)
 
-> **Read this first.** This document turns `ClaimLens-Concept-Definition.md` into a buildable MVP plan.
+> **Read this first.** This document turns [`concept-definition.md`](concept-definition.md) into a buildable MVP plan.
 > It covers what to build, the tech to use, the data model, every rule, the screens, privacy, testing and a phased roadmap.
 > Items marked **⚠ Verify** depend on current Indian insurance regulations or policy wording and must be checked before going live.
 
@@ -481,10 +481,10 @@ Tip: add a **cache of extraction results** (keyed by file hash + model + prompt 
 
 ## 16. Project folder structure
 
+Code is grouped **by feature** (one folder per pipeline step), and the backend uses the Python **`src/` layout**, so tests run against the installed package. The reasons are recorded in `docs/adr/0001-folder-structure.md`. Branching and PR rules are in `docs/WORKFLOW.md`.
+
 ```
 ClaimLens/
-├── ClaimLens-Concept-Definition.md
-├── ClaimLens-Developer-Handoff.md
 ├── README.md                       # what it is, how to run, BYO API key, disclaimer
 ├── LICENSE                         # full Apache License 2.0 text (unchanged)
 ├── NOTICE                          # "ClaimLens — Copyright 2026 Suhani Salan"
@@ -492,7 +492,16 @@ ClaimLens/
 ├── CONTRIBUTING.md                 # how to contribute + DCO sign-off rule
 ├── CODE_OF_CONDUCT.md              # Contributor Covenant
 ├── SECURITY.md                     # how to report security/privacy issues privately
-├── .github/                        # CI workflows, issue/PR templates
+├── .github/
+│   ├── CODEOWNERS                  # project owner reviews every file
+│   ├── pull_request_template.md
+│   ├── ISSUE_TEMPLATE/             # bug report, feature request
+│   └── workflows/                  # CI: tests, lint, licence check, DCO check
+├── docs/
+│   ├── concept-definition.md
+│   ├── developer-handoff.md        # this document
+│   ├── WORKFLOW.md                 # branches, PRs, commits: the working agreement
+│   └── adr/                        # architecture decision records
 ├── .pre-commit-config.yaml
 ├── .gitignore                      # .env, tmp/, samples/real*/, caches
 ├── docker-compose.yml
@@ -505,22 +514,23 @@ ClaimLens/
 │   ├── data/
 │   │   ├── irdai_non_payable.json  # versioned, with synonyms
 │   │   └── gst_rules.json
-│   ├── app/
-│   │   ├── main.py                 # FastAPI app
-│   │   ├── api/                    # routes (jobs, pages, report)
-│   │   ├── jobs/                   # in-memory job store, TTL cleanup
-│   │   ├── ingest/                 # validation, hashing, PDF/image handling, page rendering
-│   │   ├── llm/                    # Anthropic client, retries, cost logging
-│   │   ├── classify/
-│   │   ├── extract/                # prompts + schemas per doc type
-│   │   ├── normalise/              # dates, money, names, matching helpers
-│   │   ├── rules/                  # r01_days.py ... r18_settlement.py + registry.py
-│   │   ├── payable/                # deduction engine
-│   │   ├── explain/                # prompts, guardrail checks, template fallbacks
-│   │   ├── report/                 # builder, Jinja2 templates, PDF export
-│   │   └── schemas/                # Pydantic models (Section 7)
-│   ├── cli.py                      # run the whole pipeline on a folder → report.json/pdf
-│   └── tests/
+│   ├── src/
+│   │   └── claimlens/
+│   │       ├── main.py             # FastAPI app
+│   │       ├── cli.py              # run the whole pipeline on a folder → report.json/pdf
+│   │       ├── api/                # routes (jobs, pages, report)
+│   │       ├── jobs/               # in-memory job store, TTL cleanup
+│   │       ├── ingest/             # validation, hashing, PDF/image handling, page rendering
+│   │       ├── llm/                # Anthropic client, retries, cost logging
+│   │       ├── classify/
+│   │       ├── extract/            # prompts + schemas per doc type
+│   │       ├── normalise/          # dates, money, names, matching helpers
+│   │       ├── rules/              # r01_days.py ... r18_settlement.py + registry.py
+│   │       ├── payable/            # deduction engine
+│   │       ├── explain/            # prompts, guardrail checks, template fallbacks
+│   │       ├── report/             # builder, Jinja2 templates, PDF export
+│   │       └── schemas/            # Pydantic models (Section 7)
+│   └── tests/                      # mirrors src/claimlens
 │       ├── rules/
 │       ├── normalise/
 │       └── golden/
@@ -531,6 +541,7 @@ ClaimLens/
 │       ├── pages/                  # Upload, DocTypes, Processing, Review, Report
 │       ├── components/
 │       └── api/
+├── scripts/                        # helpers, e.g. synthetic claim generator
 └── samples/
     ├── real_anonymised/            # NEVER commit un-anonymised data
     └── golden/

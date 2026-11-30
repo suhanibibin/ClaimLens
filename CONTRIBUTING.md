@@ -6,15 +6,17 @@ Thanks for your interest in ClaimLens! The project is at an early stage, so plea
 
 - **Never commit real claim documents or personal data.** That includes bills, policies, settlement letters, names, policy numbers and phone numbers, even when anonymised. Only synthetic documents belong in `samples/golden/`.
 - **Never commit secrets.** API keys go in `.env`, which is git-ignored. Use `.env.example` for placeholders.
-- **Claude reads and explains; Python rules decide.** A discrepancy must only ever be raised by a deterministic Python rule. See the [developer handoff](ClaimLens-Developer-Handoff.md).
+- **Claude reads and explains; Python rules decide.** A discrepancy must only ever be raised by a deterministic Python rule. See the [developer handoff](docs/developer-handoff.md).
 - **Permissive dependencies only** (MIT, BSD, Apache 2.0, ISC, PSF, MPL 2.0). No GPL or AGPL dependencies.
 
 ## How to contribute
 
-1. Fork the repository and create a branch from `main`.
+The full branching and pull request process is in [docs/WORKFLOW.md](docs/WORKFLOW.md). In short:
+
+1. Fork the repository and create a branch from **`dev`** (not `main`), named like `feature/r01-days-billed` or `fix/date-parsing`.
 2. Make your change, with tests where relevant (every rule needs PASS, DISCREPANCY and NOT_CHECKED tests).
-3. Sign off every commit (see below).
-4. Open a pull request describing what you changed and why.
+3. Use [Conventional Commits](https://www.conventionalcommits.org/) messages and sign off every commit (see below).
+4. Open a pull request **into `dev`** and fill in the pull request template.
 
 ## Developer Certificate of Origin (DCO)
 
