@@ -619,3 +619,30 @@ Each phase ends with a short demo to the product owner.
 | **UHID / IP number** | The hospital's patient ID / in-patient admission number. |
 | **Settlement letter** | The insurer's final letter showing the approved amount, deductions and payment. |
 | **DPDP Act 2023** | India's Digital Personal Data Protection Act. |
+
+---
+
+## 20. Open source & contributions
+
+### 20.1 Licence and ownership
+- The project is licensed under the **Apache License 2.0** (`LICENSE`, full text, unchanged).
+- Copyright is held by **Suhani Salan** personally. `NOTICE` states this and must ship with any redistribution.
+
+### 20.2 Contributor sign-off (DCO)
+- Contributors keep the copyright to their work and license it to the project under Apache 2.0.
+- Every commit must carry a `Signed-off-by:` line (`git commit -s`), certifying the [Developer Certificate of Origin 1.1](https://developercertificate.org/). No CLA is needed.
+- Details are in `CONTRIBUTING.md`. Add a DCO check to CI in Phase 0 so unsigned pull requests cannot be merged.
+
+### 20.3 Community files
+- `CODE_OF_CONDUCT.md`: Contributor Covenant 2.1.
+- `SECURITY.md`: security and privacy issues are reported privately via GitHub's **Report a vulnerability** (Security tab), never as public issues.
+
+### 20.4 Keeping private data out of the public repo
+- `.gitignore` blocks `.env`, `tmp/`, `samples/real*/` and extraction caches.
+- Pre-commit secret scanning (Section 6) blocks API keys and personal data before they are committed.
+- Only synthetic documents go into `samples/golden/` (Section 16).
+
+### 20.5 Dependency licence checks
+- Only permissive dependencies are allowed (Section 6).
+- When dependency versions are pinned, and on every change to them, CI runs `pip-licenses` (backend) and `license-checker` (frontend) and fails on any GPL or AGPL licence.
+- `THIRD_PARTY_LICENSES.md` is generated from these tools and updated with each dependency change.
