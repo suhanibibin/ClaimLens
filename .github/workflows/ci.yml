@@ -1,0 +1,101 @@
+# Build, lint, test and licence-check the backend and frontend.
+# Each job skips cleanly (with a notice) until its folder exists, so the
+# workflow is visible and green from day one and starts doing real work
+# as soon as backend/ or frontend/ is added.
+name: CI
+
+on:
+  push:
+    branches: [dev, staging, main]
+  pull_request:
+    branches: [dev, staging, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (lint, test, licences)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for backend
+        id: check
+        run: |
+          if [ -f backend/pyproject.toml ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Backend::No backend/pyproject.toml yet. Skipping backend checks."
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.exists == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        if: steps.check.outputs.exists == 'true'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "backend[dev]"
+
+      - name: Lint (ruff)
+        if: steps.check.outputs.exists == 'true'
+        run: ruff check backend
+
+      - name: Format check (black)
+        if: steps.check.outputs.exists == 'true'
+        run: black --check backend
+
+      - name: Tests (pytest)
+        if: steps.check.outputs.exists == 'true'
+        run: pytest backend/tests
+
+      - name: Licence check (no GPL / AGPL)
+        if: steps.check.outputs.exists == 'true'
+        run: |
+          pip install pip-licenses
+          pip-licenses --partial-match \
+            --fail-on "GNU General Public License;GNU Affero General Public License;AGPL"
+
+  frontend:
+    name: Frontend (lint, test, build, licences)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for frontend
+        id: check
+        run: |
+          if [ -f frontend/package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Frontend::No frontend/package.json yet. Skipping frontend checks."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.exists == 'true'
+        with:
+          node-version: "20"
+
+      - name: Install, lint, test, build
+        if: steps.check.outputs.exists == 'true'
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint --if-present
+          npm test --if-present
+          npm run build --if-present
+
+      - name: Licence check (no GPL / AGPL)
+        if: steps.check.outputs.exists == 'true'
+        working-directory: frontend
+        run: npx --yes license-checker@25.0.1 --production --failOn "GPL-2.0;GPL-3.0;AGPL-3.0"
