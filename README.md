@@ -26,8 +26,10 @@ One hospital claim is spread across many documents from the hospital, pharmacy, 
 
 ## Documents
 
-- [Concept definition](ClaimLens-Concept-Definition.md): what ClaimLens is and why
-- [Developer handoff (MVP)](ClaimLens-Developer-Handoff.md): architecture, data model, rules catalogue, roadmap
+- [Concept definition](docs/concept-definition.md): what ClaimLens is and why
+- [Developer handoff (MVP)](docs/developer-handoff.md): architecture, data model, rules catalogue, roadmap
+- [Workflow](docs/WORKFLOW.md): branches, pull requests and commit rules
+- [Decision records](docs/adr/): why key choices were made
 
 ## Planned stack
 
