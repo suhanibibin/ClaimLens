@@ -1,0 +1,39 @@
+# Checks that every commit in a pull request into dev is signed off
+# (Developer Certificate of Origin, see CONTRIBUTING.md).
+# Only PRs into dev are checked: promotion PRs (dev -> staging -> main)
+# contain GitHub-made squash/merge commits that were already checked here.
+name: DCO
+
+on:
+  pull_request:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  dco:
+    name: Commits signed off
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check Signed-off-by lines
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          fail=0
+          for c in $(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA"); do
+            author="$(git log -1 --format='%an <%ae>' "$c")"
+            subject="$(git log -1 --format='%s' "$c")"
+            if git log -1 --format='%B' "$c" | grep -qiF "Signed-off-by: $author"; then
+              echo "✅ ${c:0:7} $subject"
+            else
+              echo "::error::Commit ${c:0:7} ('$subject') has no 'Signed-off-by: $author' line. Use 'git commit -s'."
+              fail=1
+            fi
+          done
+          exit $fail
