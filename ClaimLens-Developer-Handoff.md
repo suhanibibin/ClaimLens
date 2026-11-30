@@ -20,7 +20,7 @@
 | Rules | **All four groups**: core checks, policy deductions, non-payable items, math and identity checks. |
 | Team / timeline | **1 developer, the project owner, building with Claude's help. No fixed deadline.** Work is split into phases, each with "Done when…" criteria. |
 | Open source | **Yes, public from day one.** Licence: **Apache License 2.0**. |
-| Ownership | **Copyright held by the project owner personally** (`<Your Full Name>`). Contributors keep their own copyright but license their work to the project under Apache 2.0 with a DCO sign-off (Section 20). |
+| Ownership | **Copyright held by the project owner personally** (Suhani Salan). Contributors keep their own copyright but license their work to the project under Apache 2.0 with a DCO sign-off (Section 20). |
 
 ---
 
@@ -487,7 +487,7 @@ ClaimLens/
 ├── ClaimLens-Developer-Handoff.md
 ├── README.md                       # what it is, how to run, BYO API key, disclaimer
 ├── LICENSE                         # full Apache License 2.0 text (unchanged)
-├── NOTICE                          # "ClaimLens — Copyright 2026 <Your Full Name>"
+├── NOTICE                          # "ClaimLens — Copyright 2026 Suhani Salan"
 ├── THIRD_PARTY_LICENSES.md         # generated list of dependency licences
 ├── CONTRIBUTING.md                 # how to contribute + DCO sign-off rule
 ├── CODE_OF_CONDUCT.md              # Contributor Covenant
