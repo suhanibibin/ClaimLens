@@ -1,0 +1,28 @@
+# Checks that the pull request title follows Conventional Commits,
+# because the title becomes the squash commit message on dev.
+name: PR title
+
+on:
+  pull_request:
+    branches: [dev, staging, main]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: Conventional Commit title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|test|refactor|chore|ci)(\([a-z0-9-]+\))?!?: .+'
+          if printf '%s' "$TITLE" | grep -qE "$pattern"; then
+            echo "✅ $TITLE"
+          else
+            echo "::error::PR title must look like 'type(scope): summary', e.g. 'feat(rules): add R01'. Allowed types: feat, fix, docs, test, refactor, chore, ci. Got: $TITLE"
+            exit 1
+          fi
